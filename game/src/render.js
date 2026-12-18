@@ -58,16 +58,16 @@ export function handPose(index,view) {
   return {x:L.handX+index*L.spacing,y:L.handY+Math.abs(index-2)*7-(focus===index?23:0),angle:(index-2)*.035};
 }
 function drawClashLog(ctx,log) {
-  panel(ctx,1005,374,210,94,P.ink,P.gold,8);
-  label(ctx,'CLASH LOG',1110,388,12,P.gold);
+  panel(ctx,1005,370,210,98,P.ink,P.gold,8);
+  label(ctx,'CLASH LOG',1110,384,12,P.gold);
   log.slice(-6).forEach(({round,player,knight,winner,difference,tie},i)=>{
-    const y=401+i*12;
-    label(ctx,String(round),1029,y,11,P.muted,'right');
-    suitIcon(ctx,player,1058,y-4,9);
-    suitIcon(ctx,knight,1088,y-4,9);
+    const y=397+i*13;
+    label(ctx,String(round),1037,y,11,P.muted,'right');
+    suitIcon(ctx,player,1067,y-4,9);
+    suitIcon(ctx,knight,1097,y-4,9);
     const result=tie?'TIE':winner==='player'?`YOU +${difference}`:`KNIGHT +${difference}`;
     const color=tie?P.cream:winner==='player'?SUITS.THORN.color:SUITS.EMBER.color;
-    label(ctx,result,1115,y,11,color,'left');
+    label(ctx,result,1158,y,11,color);
   });
 }
 export function drawTable(ctx,d,view) {

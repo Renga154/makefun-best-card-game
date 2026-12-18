@@ -7,16 +7,16 @@ export function drawTitle(ctx,time) {
   label(ctx,'READ THE KNIGHT. BURN THE RIGHT CARD.',640,228,22,P.gold);
   ['EMBER','TIDE','THORN','STAR'].forEach((suit,i)=>drawCard(ctx,{suit,value:[8,6,1,9][i]},451+i*126,361+Math.abs(i-1.5)*11,{angle:(i-1.5)*.13,scale:1.04}));
   ['EMBER','THORN','TIDE','EMBER'].forEach((suit,i)=>{
-    const x=484+i*46;
+    const x=480+i*46;
     suitIcon(ctx,suit,x,482,18);
     if(i<3)label(ctx,'>',x+23,487,15,P.muted);
   });
-  label(ctx,'+3',654,487,15,P.gold);
-  label(ctx,'|',680,487,14,P.muted);
-  suitIcon(ctx,'STAR',706,482,18);
-  label(ctx,'+1 NEUTRAL',725,487,14,P.gold,'left');
-  label(ctx,'Out-read the Ashen Knight: play the element that devours his.',640,510,21,P.cream);
-  label(ctx,'Every flame you burn is energy you cannot spend on the killing blow.',640,540,19,P.muted);
+  label(ctx,'+3',650,487,14,P.gold);
+  label(ctx,'|',676,487,14,P.muted);
+  suitIcon(ctx,'STAR',702,482,18);
+  label(ctx,'+1 NEUTRAL',720,487,14,P.gold,'left');
+  label(ctx,'Out-read the Ashen Knight: play the element that devours his.',640,513,21,P.cream);
+  label(ctx,'Every flame you burn is energy you cannot spend on the killing blow.',640,543,19,P.muted);
   panel(ctx,390,573,500,61,'#354731','#d5bd77');label(ctx,'CLICK OR PRESS ENTER TO DUEL',640,612,24,P.cream);
   label(ctx,'MOUSE / 1–5  PLAY     ← →  FOCUS     ENTER  COMMIT     P  PAUSE     M  MUTE',640,673,15,P.gold);
 }

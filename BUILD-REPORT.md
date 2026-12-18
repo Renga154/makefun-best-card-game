@@ -71,3 +71,11 @@ As requested, the starter images in `screenshots/` remain untouched. The coordin
 `node tools/sim-test.mjs` **passed**: 200/200 duels, mean 10.89 rounds (range 4–18), all fixtures and 12 module parse checks. `node tools/render-test.mjs` **passed**: four staged scenes and the complete recorded input/render flow. Additional recording/particle checks passed for all three summary branches, absence without a result, floater text/color/position, retained sparks and no particle rectangles over the seed-7 cover score numerals. These checks do not constitute a browser pixel review.
 
 No rules, balance, AI or duel logic changed. `vendor/makefun-game.ts` remains byte-identical, with SHA-256 `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129` before and after. No git or makefun submit/bundle/check commands were run, and no files outside this entry directory were edited.
+
+## v3
+
+- The title shows EMBER > THORN > TIDE > EMBER for +3 and a separate neutral STAR for +1. Both hook lines moved down 3 pixels to clear the icons.
+- The cover’s CLASH LOG shows the six setup rounds in order, with both suits and the result of each clash. All four fixtures record the same history. The title uses a separate seeded duel to preserve its opening state. Live duels have no log.
+- Card backs now show a size-36 flame in the existing diamond frame. The initials were removed.
+
+Rules, balance, AI and fixture outcomes are unchanged. The simulation (`node tools/sim-test.mjs`, 200 duels averaging 10.89 rounds) and recording Canvas test (`node tools/render-test.mjs`) passed in both passes. Additional geometry checks covered the title spacing, the card back, all six rows and clearance from the specials and focused card. Screenshots were left untouched.
