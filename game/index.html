@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EMBERDUEL — The Ashen Pass</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #080e0e; color: #dfcf9f; font: 14px system-ui,sans-serif; min-height: 100vh; display: grid; place-content: center; }
+    main { width: min(100vw,1280px); }
+    canvas { display: block; width: 100%; aspect-ratio: 16/9; outline: none; box-shadow: 0 0 80px #22392a66; touch-action: none; }
+    #status { min-height: 32px; margin: 0; padding: 8px 16px; text-align: center; letter-spacing: .06em; }
+  </style>
+</head>
+<body><main>
+  <canvas id="table" width="1280" height="720" tabindex="0" aria-label="Emberduel card game. Enter to start; number keys 1 to 5 play cards; P pauses."></canvas>
+  <p id="status" role="status" aria-live="polite">Read the tell. Choose your element. Hold the pass.</p>
+</main><script type="module" src="./src/main.js"></script></body>
+</html>
