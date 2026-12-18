@@ -61,3 +61,13 @@ The director conserves cards while moving scripted draws into hand, plays six se
 The game implementation and required Node smoke tests are complete. **Actual browser rendering, pixel-level visual review and audible sound review remain unverified.** Chromium startup was attempted, but this container rejects a required socket shutdown syscall (`sandbox_host_linux.cc:41`, Operation not permitted), even in headless/no-sandbox mode. The optional browser harness therefore did not pass here; it is not included in the passed-test counts.
 
 As requested, the starter images in `screenshots/` remain untouched. The coordinator must replace them with real captures of the four configured scenes, then perform their own bundle/check/submission workflow. No finished screenshot images are claimed by this build report.
+
+## Targeted presentation fixes — 2026-12-18
+
+- `game/src/shots.js`: finalized the cover damage floater as `−5` in `#ff9b70` at (865,289), matching the live hurt floater and fitting the original layout; `THE KNIGHT TAKES 5` supplies the meaning. Moved the cover burst to (640,260) and advanced it by 0.9 seconds, retaining sparks while clearing the score numerals. Live FX behavior is unchanged.
+- `game/src/render.js`: added a gold, 14px result summary at (58,492): `BOTH SIDES TAKE 1`, `THE KNIGHT TAKES <difference>`, or `YOU TAKE <difference>`. The line is absent without a result; all other layout is unchanged.
+- `tools/render-test.mjs`: updated the cover floater fixture to `−5`.
+
+`node tools/sim-test.mjs` **passed**: 200/200 duels, mean 10.89 rounds (range 4–18), all fixtures and 12 module parse checks. `node tools/render-test.mjs` **passed**: four staged scenes and the complete recorded input/render flow. Additional recording/particle checks passed for all three summary branches, absence without a result, floater text/color/position, retained sparks and no particle rectangles over the seed-7 cover score numerals. These checks do not constitute a browser pixel review.
+
+No rules, balance, AI or duel logic changed. `vendor/makefun-game.ts` remains byte-identical, with SHA-256 `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129` before and after. No git or makefun submit/bundle/check commands were run, and no files outside this entry directory were edited.

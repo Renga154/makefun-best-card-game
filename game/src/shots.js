@@ -25,7 +25,7 @@ export function directShot(name,seed,view,fx) {
       d.player.energy=9;
       scriptedClash(d,['EMBER',8],['THORN',6]);
       d.tell={suit:'THORN',text:'His fingers tighten around a living vine…'};
-      burst(fx,640,350);updateFX(fx,.16);floatNumber(fx,'+5',865,289,'#ffbd76');
+      burst(fx,640,260);updateFX(fx,.9);floatNumber(fx,'−5',865,289,'#ff9b70');
     }else{
       while(!d.winner){scriptedClash(d,name==='win'?['EMBER',8]:['THORN',2],name==='win'?['THORN',6]:['EMBER',8]);if(!d.winner)nextRound(d);}
       if(name==='win'){risingEmbers(fx);updateFX(fx,.65);}

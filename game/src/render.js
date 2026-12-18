@@ -89,6 +89,10 @@ export function drawTable(ctx,d,view) {
     label(ctx,String(i+1),p.x,692,15,P.gold);
   }
   label(ctx,d.phase==='choose'?'CHOOSE YOUR CARD':d.result?.tie?'A CLASH OF SPARKS':'CARDS REVEALED',58,464,15,P.cream,'left');
+  if(d.result){
+    const summary=d.result.tie?'BOTH SIDES TAKE 1':d.result.winner==='player'?`THE KNIGHT TAKES ${d.result.difference}`:d.result.winner==='knight'?`YOU TAKE ${d.result.difference}`:null;
+    if(summary)label(ctx,summary,58,492,14,P.gold,'left');
+  }
   label(ctx,'EMBER › THORN › TIDE › EMBER   ·   +3 ADVANTAGE   /   STAR +1',640,716,11,P.muted);
   label(ctx,'P  PAUSE     M  SOUND',1105,675,12,P.gold);
   label(ctx,`${d.deck.length} DRAW / ${d.discard.length} ASH`,1110,211,12,P.muted);

@@ -12,7 +12,7 @@ globalThis.AudioContext=class {currentTime=0;state='running';destination={};crea
 for(const shot of ['cover','title','win','loss']){
   frames=[];window.__shotReady=false;globalThis.location={search:'?shot='+shot+'&seed=7'};
   await import('../game/src/main.js?recording='+shot);assert.equal(frames.length,1);frames.shift()(0);assert.equal(window.__shotReady,true);
-  if(shot==='cover'){assert.ok(text.includes('EMBER SCORCHES THORN +3'));assert.ok(text.includes('11 : 6'));assert.ok(text.includes('ROUND 07'));assert.ok(text.includes('+5'));}
+  if(shot==='cover'){assert.ok(text.includes('EMBER SCORCHES THORN +3'));assert.ok(text.includes('11 : 6'));assert.ok(text.includes('ROUND 07'));assert.ok(text.includes('−5'));}
   if(shot==='title')assert.ok(text.includes('CLICK OR PRESS ENTER TO DUEL'));
   if(shot==='win')assert.ok(text.includes('PASS RECLAIMED'));
   if(shot==='loss')assert.ok(text.includes('THE KNIGHT ENDURES'));
