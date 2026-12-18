@@ -23,8 +23,7 @@ export function drawCard(ctx,card,x,y,{angle=0,scale=1,flip=1,back=false,focus=f
   ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   if(back){
     ctx.strokeStyle='#b3975b';ctx.lineWidth=1;ctx.strokeRect(-53,-77,106,154);
-    ctx.rotate(Math.PI/4);ctx.strokeRect(-28,-28,56,56);ctx.rotate(-Math.PI/4);suitIcon(ctx,'EMBER',0,0,30);
-    label(ctx,'E / D',0,62,14,P.gold);
+    ctx.rotate(Math.PI/4);ctx.strokeRect(-28,-28,56,56);ctx.rotate(-Math.PI/4);suitIcon(ctx,'EMBER',0,0,36);
   } else {
     const color=SUITS[card.suit].color;
     ctx.fillStyle=color;ctx.globalAlpha=.1;ctx.fillRect(-52,-75,104,150);ctx.globalAlpha=1;
@@ -57,6 +56,19 @@ function resources(ctx,side,x,y,name,shownLife) {
 export function handPose(index,view) {
   const focus=view.hover>=0?view.hover:view.focus;
   return {x:L.handX+index*L.spacing,y:L.handY+Math.abs(index-2)*7-(focus===index?23:0),angle:(index-2)*.035};
+}
+function drawClashLog(ctx,log) {
+  panel(ctx,1005,374,210,94,P.ink,P.gold,8);
+  label(ctx,'CLASH LOG',1110,388,12,P.gold);
+  log.slice(-6).forEach(({round,player,knight,winner,difference,tie},i)=>{
+    const y=401+i*12;
+    label(ctx,String(round),1029,y,11,P.muted,'right');
+    suitIcon(ctx,player,1058,y-4,9);
+    suitIcon(ctx,knight,1088,y-4,9);
+    const result=tie?'TIE':winner==='player'?`YOU +${difference}`:`KNIGHT +${difference}`;
+    const color=tie?P.cream:winner==='player'?SUITS.THORN.color:SUITS.EMBER.color;
+    label(ctx,result,1115,y,11,color,'left');
+  });
 }
 export function drawTable(ctx,d,view) {
   drawFelt(ctx,view.time);
@@ -97,6 +109,7 @@ export function drawTable(ctx,d,view) {
   label(ctx,'P  PAUSE     M  SOUND',1105,675,12,P.gold);
   label(ctx,`${d.deck.length} DRAW / ${d.discard.length} ASH`,1110,211,12,P.muted);
   label(ctx,'9  WIN: HEAL 2',1110,320,15,P.gold);label(ctx,'1  LOSE: STRIKE 1',1110,349,15,P.gold);
+  if(d.clashLog?.length)drawClashLog(ctx,d.clashLog);
   const focused=d.player.hand[view.hover>=0?view.hover:view.focus];
   if(focused){suitIcon(ctx,focused.suit,1110,492,27);label(ctx,`${focused.suit} ${focused.value}`,1110,535,18,SUITS[focused.suit].color);label(ctx,`${cost(focused)} ENERGY`,1110,563,14,P.gold);label(ctx,'1–5 / CLICK TO PLAY',1110,600,13,P.muted);}
 }

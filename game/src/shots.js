@@ -12,14 +12,28 @@ export function scriptedClash(d,a,b) {
   scriptCard(d,'player',...a);scriptCard(d,'knight',...b);d.knightIndex=0;
   playCard(d,0);resolveClash(d);
 }
+function scriptOpening(d) {
+  d.clashLog=[];
+  for(let i=0;i<6;i++){
+    const pair=i<4?[['STAR',3],['THORN',4]]:i===4?[['THORN',2],['EMBER',3]]:[['EMBER',3],['THORN',2]];
+    scriptedClash(d,...pair);
+    d.clashLog.push({
+      round:d.round,player:d.played.player.suit,knight:d.played.knight.suit,
+      winner:d.result.winner,difference:d.result.difference,tie:d.result.tie
+    });
+    nextRound(d);
+  }
+  return d.clashLog;
+}
 export function directShot(name,seed,view,fx) {
   if(!['cover','title','win','loss'].includes(name))return null;
   const d=createDuel(seed);view.screen=name==='cover'?'table':name;view.phaseTime=1.2;view.dealTime=2;view.time=5;
-  if(name!=='title'){
-    for(let i=0;i<6;i++){
-      const pair=i<4?[['STAR',3],['THORN',4]]:i===4?[['THORN',2],['EMBER',3]]:[['EMBER',3],['THORN',2]];
-      scriptedClash(d,...pair);nextRound(d);
-    }
+  if(name==='title'){
+    // Keep the title's opening hand and round intact.
+    d.clashLog=scriptOpening(createDuel(seed));
+    for(let i=0;i<300;i++)updateFX(fx,1/60,true);
+  }else{
+    scriptOpening(d);
     if(name==='cover'){
       // The cover is a resource fixture: nine energy before the three-pip burn.
       d.player.energy=9;
@@ -31,7 +45,6 @@ export function directShot(name,seed,view,fx) {
       if(name==='win'){risingEmbers(fx);updateFX(fx,.65);}
     }
   }
-  if(name==='title')for(let i=0;i<300;i++)updateFX(fx,1/60,true);
   view.life={player:d.player.life,knight:d.knight.life};d.events=[];
   return d;
 }
